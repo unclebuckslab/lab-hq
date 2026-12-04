@@ -1,6 +1,7 @@
-# Lab milestones: estimated vs actual focus hours.
+# Lab milestones: what each delivers, its status and its target date.
 # The "no calendar dates" line is superseded by decisions/2026-11-25-launch-definition.md.
-# Log actual hours as work closes. Fields are defined in registry/README.md.
+# Hours are retired (decisions/2026-11-25-status-not-hours.md). Fields are defined in registry/README.md.
+# This file is the lab's one record of milestone status; the Lab Desk app reads it (decisions/2026-12-04-one-status-record.md).
 
 milestones:
   - id: S1
@@ -9,6 +10,7 @@ milestones:
     est_hours: 3
     actual_hours: 0.75
     status: in-progress
+    target: null
     done_means: Setup guide steps 1-8. Password vault, security keys, domain, lab email, handles reserved, GitHub org with its three repos, separate AI spend.
 
   - id: M0
@@ -17,6 +19,7 @@ milestones:
     est_hours: 1
     actual_hours: null
     status: done
+    target: null
     done_means: Name, hours model, repo structure, writing rules, workspace cleanup.
 
   - id: M1
@@ -25,6 +28,7 @@ milestones:
     est_hours: 8
     actual_hours: null
     status: done
+    target: null
     done_means: lab-hq with CLAUDE.md, INDEX.md, the handbook, a registry of the five projects and the project template, merged to main.
 
   - id: B1
@@ -33,6 +37,7 @@ milestones:
     est_hours: 8
     actual_hours: 2.0
     status: in-progress
+    target: null
     done_means: Three recorded voice interviews with the founder, 10+ writing samples with notes, VOICE.md, CHARACTER.md, the two explainer pages drafted.
 
   - id: M2
@@ -41,6 +46,7 @@ milestones:
     est_hours: 13
     actual_hours: 7.75
     status: in-progress
+    target: 2027-01-11
     done_means: Live at unclebuckslab.com with every launch page; email signup and analytics working.
 
   - id: P1
@@ -49,6 +55,7 @@ milestones:
     est_hours: 12
     actual_hours: 3.5
     status: in-progress
+    target: 2027-01-11
     done_means: Drafted, fact-checked and reviewed; final name picked. The launch piece.
 
   # L1's earlier text is superseded by decisions/2026-11-25-launch-definition.md.
@@ -58,6 +65,7 @@ milestones:
     est_hours: 2
     actual_hours: null
     status: not-started
+    target: 2027-01-11
     done_means: Public launch Mon Jan 11, 2027 (decision 2026-11-25-launch-definition). The lab site, DorkGraphs, AI Money Report issue 001 and the Denver neighborhood housing tool (as a project on the site) launch together; reserved handles point to the site; first lab notebook entries live. Annual Outings' Dec 14 go-live is separate.
 
   - id: M3
@@ -66,6 +74,7 @@ milestones:
     est_hours: 12
     actual_hours: 2.75
     status: in-progress
+    target: null
     done_means: Three subagents and three skills with eval gold sets; read/act boundary enforced; evals run in Actions on every agent change and the first live run passes; the weekly briefing runs as a scheduled task and doubles as the ops check; away runbook written in lab-desk. Reopened Nov 25, 2026 (decision 2026-11-25-shared-plugin-hybrid) until the shared lab-hq plugin is installed in the ai-money-report and dorkgraphs repos.
 
   - id: S2
@@ -74,6 +83,7 @@ milestones:
     est_hours: 5
     actual_hours: null
     status: not-started
+    target: 2027-01-08
     done_means: Setup guide steps 9-19. Done before Congress Cards publishes profiles or any money comes in.
 
   - id: M4
@@ -82,6 +92,7 @@ milestones:
     est_hours: 8
     actual_hours: null
     status: not-started
+    target: null
     done_means: Repo from the template, sources recorded, one card for one member, reviewed for impartiality.
 
   - id: M5
@@ -90,6 +101,7 @@ milestones:
     est_hours: 5
     actual_hours: null
     status: not-started
+    target: null
     done_means: Section on the site, idea-capture template, two posts.
 
   - id: M6
@@ -98,7 +110,8 @@ milestones:
     est_hours: 7
     actual_hours: 3.25
     status: in-progress
-    done_means: The registry is the one record of status and hours; every session updates it in its own PR; the Lab Desk page and BOARD.md show what it says; one owning session per repo (handbook/SESSIONS.md); the weekly briefing checks all of it.
+    target: null
+    done_means: The registry is the one record of status; every session updates it in its own PR; the Lab Desk app reads it and flags where it and the work disagree; one owning session per repo (handbook/SESSIONS.md); the weekly briefing checks all of it.
 
   - id: K1
     name: First Kit
@@ -106,6 +119,7 @@ milestones:
     est_hours: 8
     actual_hours: null
     status: not-started
+    target: null
     done_means: One project's build kit packaged and tested; sold only once its trigger in MONEY_RULES.md is met.
 
   - id: D1
@@ -114,6 +128,7 @@ milestones:
     est_hours: 4
     actual_hours: 1.25
     status: done
+    target: null
     done_means: registry/sources.yaml holds every source the lab pulls or lists (DorkGraphs library, AI Money Report, Denver), each with tier, license and check date, credit, known breaks, access, owning pipeline and reading projects; validate.py checks it; the founder has ruled on the proposed tiers; DorkGraphs' source library points to it. The Denver FRED/BLS credit fix lands when Denver moves into the lab org.
 
   - id: D2
@@ -122,6 +137,7 @@ milestones:
     est_hours: 3
     actual_hours: 0.75
     status: done
+    target: null
     done_means: The snapshot, provenance and checked-fact formats are in RESEARCH_STANDARDS.md and the data-product and report playbooks; DorkGraphs keeps raw pulls on a snapshots branch instead of main, before its Jan 11 launch.
 
   - id: D3
@@ -130,6 +146,7 @@ milestones:
     est_hours: 10
     actual_hours: null
     status: not-started
+    target: null
     done_means: unclebuckslab/lab-data exists from the template; FEC and Congress.gov vote pipelines and the AI Money Report's lobbying pipeline run there with guards, run logs, health and quality checks; the AI Money Report reads lobbying from a pinned lab-data snapshot; sources.yaml points at the new pipelines.
 
   - id: P2
@@ -138,6 +155,7 @@ milestones:
     est_hours: 8
     actual_hours: 0.5
     status: in-progress
+    target: null
     done_means: The release watcher and pattern scan (DorkGraphs pipeline steps 0 and 4) run as code on the latest snapshots; a weekly workflow posts the leads digest to one issue; the release calendar entries each carry the agency schedule URL and read date; tests pass; three Sunday digests have run and Garrett has used one in a hand-run lead screen. The lead-screen agent (step 4b) is a later milestone, written from what the hand-run teaches.
 
   - id: P3
@@ -146,6 +164,7 @@ milestones:
     est_hours: 26
     actual_hours: 14.75
     status: in-progress
+    target: 2026-12-14
     done_means: Free, friends-first V1 live Mon Dec 14 for one friend crew, S1 (AO-01 to AO-15 in the annual-outings build plan; M1 dropped Nov 24). Its own timeline, separate from the lab launch.
 
   - id: P4
@@ -154,4 +173,5 @@ milestones:
     est_hours: 18
     actual_hours: 6.5
     status: in-progress
+    target: 2027-01-11
     done_means: Launch targeted Jan 11. The 18 h estimate comes from the v1 scope proposal, which still needs the founder's call; the done test comes with it.
