@@ -28,7 +28,7 @@ TYPES = {"recurring-report", "dashboard", "reference-database", "visual", "brand
 STAGES = {"idea", "explore", "define", "build", "review", "launch", "operate", "improve", "archived"}
 STATUSES = {"in-the-lab", "live", "paused", "archived", "parked"}
 
-MILESTONE_FIELDS = {"id", "name", "after", "est_hours", "actual_hours", "status", "done_means"}
+MILESTONE_FIELDS = {"id", "name", "after", "est_hours", "actual_hours", "status", "target", "done_means"}
 MILESTONE_STATUSES = {"not-started", "in-progress", "done"}
 # Id prefixes from registry/README.md: S setup, M lab, B brand, D data layer, P project, L launch, K kit.
 MILESTONE_ID_RE = re.compile(r"^[SMBDPLK][0-9]+$")
@@ -69,6 +69,9 @@ def check_milestones(problems):
             problems.append(f"{where}: unknown fields {sorted(extra)}")
         if m.get("status") not in MILESTONE_STATUSES:
             problems.append(f"{where}: status '{m.get('status')}' not in {sorted(MILESTONE_STATUSES)}")
+        target = m.get("target")
+        if target is not None and not isinstance(target, datetime.date):
+            problems.append(f"{where}: target must be null or a date like 2027-01-11")
         for dep in m.get("after") or []:
             if dep not in ids:
                 problems.append(f"{where}: depends on unknown milestone '{dep}'")

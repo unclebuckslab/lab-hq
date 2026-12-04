@@ -35,6 +35,7 @@ Run `python registry/validate.py` after any edit. It fails on a missing field, a
 | `est_hours` | Retired Nov 25, 2026 ([decision](../decisions/2026-11-25-status-not-hours.md)); kept for history, no longer updated |
 | `actual_hours` | Retired Nov 25, 2026; kept for history, no longer updated |
 | `status` | `not-started`, `in-progress` or `done` |
+| `target` | The date it is due, like `2027-01-11`, or `null` when none is set. Change it in the same PR that changes the plan |
 | `done_means` | The test for calling it done |
 
 ## sources.yaml
