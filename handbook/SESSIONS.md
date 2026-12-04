@@ -5,7 +5,8 @@ Each repo has one owning session. Only that session opens PRs in it, unless the 
 | Repo | Owning session | Covers |
 | --- | --- | --- |
 | lab-hq | Lab HQ (chief of staff) | Rules, handbook, registry, source library, decisions, agents and skills |
-| lab-desk | Lab HQ (chief of staff) | BOARD.md, the Lab Desk page's data, briefings |
+| lab-desk | Lab HQ (chief of staff) | Everything outside `app/`: BOARD.md, the Lab Desk page's data, briefings |
+| lab-desk, `app/` only | Lab Desk | The Lab Desk app: the founder's private home base ([decision](../decisions/2026-12-04-lab-desk-own-session.md)) |
 | lab-site | Lab site | The site and its launch checklist |
 | ai-money-report | AI Money Report | Pipelines, drafts, evals |
 | annual-outings | Annual Outings | The app and its build plan |
