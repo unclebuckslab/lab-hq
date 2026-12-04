@@ -17,8 +17,8 @@ When the founder starts or retires a session, this table changes in the same wee
 
 ## The one record
 
-`registry/milestones.yaml` is the record of every milestone's status and hours. BOARD.md and the Lab Desk page show what it says and keep no status of their own. If they disagree with it, the registry wins and the other is corrected.
+`registry/milestones.yaml` is the record of every milestone's status. BOARD.md and the Lab Desk page show what it says and keep no status of their own. If they disagree with it, the registry wins and the other is corrected.
 
 ## Hours
 
-Nobody logs hours by hand. Each session estimates its own focus hours from its commit and message times, adds them to the milestone in its closing PR, and says how it got the number. The founder corrects an estimate in the PR.
+Hours aren't tracked ([decision](../decisions/2026-11-25-status-not-hours.md)). Sessions don't estimate or log them; a closing PR updates the milestone's `status` only.
