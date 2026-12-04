@@ -34,6 +34,4 @@ Every lab repo uses the same labels.
 
 ## Hours
 
-- Every milestone and task carries an estimate in focus hours.
-- When a task closes, record the actual focus hours on the issue (`Actual hours: 2.5`).
-- The registry holds estimated and actual hours per milestone. The founder logs his own time; agents log the session time they were directed for.
+- Hours aren't tracked ([decision](../decisions/2026-11-25-status-not-hours.md)). Milestones keep `status` and `done_means`; no estimates or actual hours are recorded.

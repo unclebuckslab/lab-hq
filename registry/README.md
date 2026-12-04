@@ -1,6 +1,6 @@
 # Registry
 
-The one place the lab's project list, stages, hours and data sources live. The site, the projects board and the weekly briefing read these files; nothing else keeps its own copy.
+The one place the lab's project list, stages, status and data sources live. The site, the projects board and the weekly briefing read these files; nothing else keeps its own copy.
 
 Run `python registry/validate.py` after any edit. It fails on a missing field, an unknown value or a broken reference. Add `--report` to list what needs the founder and where projects overlap on sources.
 
@@ -32,8 +32,8 @@ Run `python registry/validate.py` after any edit. It fails on a missing field, a
 | `id` | Short code: `S` setup, `M` lab, `B` brand, `D` data layer, `P` project, `L` launch, `K` kit |
 | `name` | What it delivers |
 | `after` | Milestone ids that must be done first |
-| `est_hours` | Estimated focus hours |
-| `actual_hours` | Logged focus hours; `null` until work starts |
+| `est_hours` | Retired Nov 25, 2026 ([decision](../decisions/2026-11-25-status-not-hours.md)); kept for history, no longer updated |
+| `actual_hours` | Retired Nov 25, 2026; kept for history, no longer updated |
 | `status` | `not-started`, `in-progress` or `done` |
 | `done_means` | The test for calling it done |
 
