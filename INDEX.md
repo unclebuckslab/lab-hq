@@ -23,6 +23,7 @@ Claude Projects and other tools read these files by link, never as uploaded copi
 | [handbook/RESEARCH_STANDARDS.md](handbook/RESEARCH_STANDARDS.md) | Sources, snapshots, provenance records, checked facts, labels, reproducibility |
 | [handbook/TRUST_RULES.md](handbook/TRUST_RULES.md) | The rules every publication follows before it ships |
 | [handbook/AGENT_SAFETY.md](handbook/AGENT_SAFETY.md) | The read/act boundary, token scopes, run budgets, eval gates |
+| [handbook/SECURITY_BASELINE.md](handbook/SECURITY_BASELINE.md) | The security minimum for every repo: hygiene, Actions rules, secrets, public vs private, Cloudflare, checklists |
 | [handbook/CONVENTIONS.md](handbook/CONVENTIONS.md) | Repo layout, naming, branches, labels, hours logging |
 
 ## Records

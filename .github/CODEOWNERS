@@ -1,0 +1,10 @@
+# The files that decide what agents may do. Changes here need the owner's review.
+# If @unclebuckslab (an organization) can't be requested as a reviewer, swap in
+# the founder's personal handle or a team.
+*                         @unclebuckslab
+/.github/                 @unclebuckslab
+/.claude/                 @unclebuckslab
+/CLAUDE.md                @unclebuckslab
+/config/                  @unclebuckslab
+/handbook/                @unclebuckslab
+/SECURITY.md              @unclebuckslab

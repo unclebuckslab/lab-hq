@@ -1,0 +1,51 @@
+name: Security checks
+
+# Example from the lab security baseline (handbook/SECURITY_BASELINE.md).
+# Copy it, then check each TODO before the first run.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Narrowest scope: read the code, nothing else. Add scopes per job, never here.
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Secret scan (first-party actions only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # TODO(pin): confirm this SHA is still the latest v5 of actions/checkout
+      # before first use, and let dependabot.yml keep it current after that.
+      # Third-party actions must also be pinned to a full commit SHA.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Refuse tracked secret files
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)(\.env(\.[^/]*)?|\.dev\.vars(\.[^/]*)?|[^/]*\.pem|[^/]*\.key|[^/]*\.p12|credentials[^/]*\.json)$' | grep -vE '\.(example|sample)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Secret-style files are tracked. Remove them and rotate anything they held."
+            echo "$bad"
+            exit 1
+          fi
+      - name: Refuse key-shaped text
+        run: |
+          # Prints file names only, never the matching text.
+          pattern='(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|sk-ant-[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
+          hits=$(git grep -lIE "$pattern" -- . ':!.github/workflows/security.yml' || true)
+          if [ -n "$hits" ]; then
+            echo "::error::Key-shaped text found in the files listed below. Remove it and rotate the key."
+            echo "$hits"
+            exit 1
+          fi
+
+  # Example of passing event data safely. Never write ${{ github.event.* }},
+  # ${{ inputs.* }} or ref names inside run:. Pass them through env: and quote.
+  # - name: Example
+  #   env:
+  #     BRANCH: ${{ github.head_ref }}
+  #   run: echo "Branch is $BRANCH"
