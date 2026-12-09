@@ -1,0 +1,15 @@
+# Keeps pinned Actions and Python packages current. Updates arrive as pull
+# requests for the founder to merge; nothing merges itself.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: pip
+    directory: /evals
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
