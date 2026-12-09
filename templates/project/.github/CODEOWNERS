@@ -1,0 +1,8 @@
+# Changes to these paths ask the owner for review.
+# Owner handle is the repo's GitHub owner. If the owner is an organization,
+# replace it with a team or person that can be requested as a reviewer.
+*                         @unclebuckslab
+/.github/                 @unclebuckslab
+/CLAUDE.md                @unclebuckslab
+/.claude/                 @unclebuckslab
+/SECURITY.md              @unclebuckslab

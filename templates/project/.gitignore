@@ -1,0 +1,40 @@
+# Lab baseline .gitignore. Copy into a new repo. If the repo already has one,
+# merge these lines in; never delete the existing ones.
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets.*
+
+# Dependencies and build output
+node_modules/
+.wrangler/
+dist/
+out/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data dumps and local databases (commit data only through the project's pipeline)
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+dumps/
+exports/
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
