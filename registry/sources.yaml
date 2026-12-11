@@ -816,12 +816,13 @@ sources:
     covers: Relative search interest over time and by state.
     known_breaks:
       - Values are a 0-100 index relative to the window's peak; samples differ between pulls; never compare indexes from separate pulls.
-    access: web tool
-    status: blocked
+    access: Apify actor apify/google-trends-scraper (access route only; credit stays Google Trends)
+    status: active
     publish: false
-    pipelines: []
+    pipelines:
+      - {repo: unclebuckslab/dorkgraphs, path: see PR apify-google-trends, schedule: "per that PR's workflow"}
     used_by: [dorkgraphs]
-    notes: null
+    notes: Dec 11, 2026, founder asked to wire it in. Internal use only (DorkGraphs leads; a private project also uses it, recorded in lab-desk) while the license stays `confirm`; nothing from it is published until the founder settles commercial use. Replace the pipeline paths with the merged ones.
 
   - id: nielsen
     name: Nielsen public announcements
@@ -878,6 +879,29 @@ sources:
     pipelines: []
     used_by: []
     notes: Use FEC and LDA directly; any industry categorization is done in-house with the method disclosed.
+
+  # ---------------------------------------------------------------- Added Dec 11, 2026 (Apify wiring)
+  # Proposed by the session; the tier awaits the founder. Sources used only by private projects are recorded in lab-desk.
+
+  - id: company-newsrooms
+    name: AI company and investor newsrooms (announcements)
+    tier: R
+    tier_approved: null
+    license: cleared-with-conditions
+    license_checked: 2026-11-10
+    conditions:
+      - Reported-figures rule applies (see reported-figures); proposed rows are leads until a person accepts them (see private-deals).
+      - Respect robots.txt; no login-walled pages.
+    credit: The publishing company, named on each row
+    covers: Funding and money announcements published on company and VC newsrooms, often before or outside SEC filings.
+    known_breaks: []
+    access: Apify actor apify/website-content-crawler
+    status: active
+    publish: false
+    pipelines:
+      - {repo: unclebuckslab/ai-money-report, path: see PR apify-website-crawler, schedule: "per that PR's workflow"}
+    used_by: [ai-money-report]
+    notes: Feeds proposed rows into private-deals for human review. Publish flips to true per accepted row under the reported-figures rule once the founder approves the tier.
 
 # Tools for finding data. They are never the source a figure is credited to.
 discovery_tools:
