@@ -1,0 +1,20 @@
+# Apify as an access route for lab data
+
+Made Dec 11, 2026, in the Uncle Buck Laboratory Project. Garrett asked for the wiring on Dec 11; the rules below take effect when he merges this pull request.
+
+| Decision | Reason |
+| --- | --- |
+| Apify is an access route, like the Internet Archive: it fetches from the original publisher, and the publisher stays the credit and the `sources.yaml` record | A scraper is never the source a figure is credited to |
+| First wiring: Google Trends into DorkGraphs (leads), the Website Content Crawler into the AI Money Report (proposed rows for private deals), and Rotten Tomatoes plus Google Trends into a private forecasting project | These are the highest-impact uses found in the Dec 10–11 review ("Apify top picks for the lab: impact simulation") |
+| Scraped data is internal unless its `sources.yaml` record says `publish: true`. Google Trends stays `publish: false` until the founder settles its commercial-use question | The license questions are still open |
+| One token, `APIFY_TOKEN`, held as a GitHub organization secret and in 1Password. Never in a file, a chat or a log | One secret to rotate; matches SECURITY_BASELINE |
+| Every Apify pipeline pins its actor, caps items and run time, fails closed (skips with a clear message when the token is missing, never writes empty data as ok), and saves dated snapshots it never overwrites | The Nov 25 review's "quiet failure became a public one" risk |
+| Every actor is test-run once before a pipeline depends on it; niche actors keep a documented fallback | Many store actors have a handful of users |
+| Apify MCP: Garrett connects the Apify connector in Claude (OAuth). Repos that use Apify carry a `.mcp.json` pointing at `https://mcp.apify.com` with the token read from the environment, so Claude Code sessions can test actors on demand | Testing a source takes one chat instead of a build session |
+| Spending starts on Apify's free plan ($5 a month, hard stop). Moving to a paid plan is a founder decision | MONEY_RULES |
+
+## Follow-up
+
+- Each project PR (dorkgraphs `apify-google-trends`, ai-money-report `apify-website-crawler`) is reviewed and merged by the founder. After merge, its `sources.yaml` pipeline path is updated to the real one.
+- Founder: confirm the Google Trends commercial-use question and the tier for `company-newsrooms`.
+- The Apify MCP connector follows SECURITY_BASELINE section 5: it is used for reading and test runs, not for unattended tasks without approval.
