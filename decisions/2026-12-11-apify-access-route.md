@@ -11,7 +11,7 @@ Made Dec 11, 2026, in the Uncle Buck Laboratory Project. Garrett asked for the w
 | One token, `APIFY_TOKEN`, held as a GitHub organization secret and in 1Password. Never in a file, a chat or a log | One secret to rotate; matches SECURITY_BASELINE |
 | Every Apify pipeline pins its actor, caps items and run time, fails closed (skips with a clear message when the token is missing, never writes empty data as ok), and saves dated snapshots it never overwrites | The Nov 25 review's "quiet failure became a public one" risk |
 | Every actor is test-run once before a pipeline depends on it; niche actors keep a documented fallback | Many store actors have a handful of users |
-| Apify MCP: Garrett connects the Apify connector in Claude (OAuth) for chats. Repos carry a `.mcp.json` that exposes Apify's docs and the one pinned actor the repo uses, never the tool that runs any actor, so a session can't spend outside a pipeline's caps or pull web text into a session with write tools | Red-team review on Dec 11 found the open actor tool bypassed every cost cap |
+| Apify MCP: Garrett connects the Apify connector in Claude (OAuth) for chats. Repos carry a `.mcp.json` that exposes Apify's docs and at most the pinned actors that repo uses, never the tool that runs any actor, so a session can't spend outside a pipeline's caps or pull web text into a session with write tools | Red-team review on Dec 11 found the open actor tool bypassed every cost cap |
 | Spending starts on Apify's free plan ($5 a month, hard stop). Moving to a paid plan is a founder decision | MONEY_RULES |
 
 ## Follow-up
