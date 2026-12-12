@@ -488,7 +488,7 @@ sources:
     publish: true
     pipelines:
       - {repo: unclebuckslab/ai-money-report, path: pipelines/raises/fx.py, schedule: with capital raises}
-    used_by: [ai-money-report]
+    used_by: [ai-money-report, dorkgraphs]
     notes: License per the ESCB policy on reusing ESCB statistics (free of charge, commercial or not, with the source quoted and the statistics unmodified).
 
   - id: warn-california
@@ -512,7 +512,7 @@ sources:
     publish: true
     pipelines:
       - {repo: unclebuckslab/ai-money-report, path: pipelines/layoffs/, schedule: weekly (Fri)}
-    used_by: [ai-money-report]
+    used_by: [ai-money-report, dorkgraphs]
     notes: "EDD publishes its WARN Report for the public every Tuesday and Thursday but states no reuse terms (checked 2026-11-21). Cleared by founder ruling; written confirmation requested from the EDD Media Services Office (MediaInquiries@ca.edd.gov)."
 
   - id: warn-washington
@@ -535,7 +535,7 @@ sources:
     publish: true
     pipelines:
       - {repo: unclebuckslab/ai-money-report, path: pipelines/layoffs/, schedule: weekly (Fri)}
-    used_by: [ai-money-report]
+    used_by: [ai-money-report, dorkgraphs]
     notes: "ESD posts notices (without employee information) for public download but states no reuse terms (checked 2026-11-21). Cleared by founder ruling; written confirmation requested from ESD's Public Records Officer (recordsdisclosure@esd.wa.gov). Washington made employee information in notices confidential."
 
   - id: warn-texas
@@ -558,7 +558,7 @@ sources:
     publish: true
     pipelines:
       - {repo: unclebuckslab/ai-money-report, path: pipelines/layoffs/, schedule: weekly (Fri)}
-    used_by: [ai-money-report]
+    used_by: [ai-money-report, dorkgraphs]
     notes: "TWC publishes WARN notices as an Excel file and through the state open data portal (data.texas.gov) but states no reuse terms, and data.gov lists the dataset with no license (checked 2026-11-21). Cleared by founder ruling; written confirmation requested from TWC (warn.list@twc.texas.gov). The pipeline reads the state portal first and falls back to the City of Austin's copy of the same dataset."
 
   - id: pjm-capacity
@@ -578,7 +578,7 @@ sources:
     publish: true
     pipelines:
       - {repo: unclebuckslab/ai-money-report, path: config/power.yaml, schedule: by hand after each auction}
-    used_by: [ai-money-report]
+    used_by: [ai-money-report, dorkgraphs]
     notes: Covered by the reported-figures rule (checked 2026-11-10). Rows cite PJM's releases as distributed by PR Newswire; PJM's own site is the better link.
 
   - id: private-deals
@@ -598,7 +598,7 @@ sources:
     publish: true
     pipelines:
       - {repo: unclebuckslab/ai-money-report, path: config/private_deals.yaml, schedule: "by hand, from the weekly scout"}
-    used_by: [ai-money-report]
+    used_by: [ai-money-report, dorkgraphs]
     notes: Covered by the reported-figures rule (checked 2026-11-10).
 
   - id: nasdaq-market
