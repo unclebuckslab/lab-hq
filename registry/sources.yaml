@@ -87,7 +87,7 @@ sources:
     conditions:
       - Credit the Board. Board seals and logos need permission; third-party material on the site is excluded.
     credit: Federal Reserve Board
-    covers: Distributional Financial Accounts (wealth by group, quarterly since 1989), Survey of Consumer Finances (every three years).
+    covers: Distributional Financial Accounts (wealth by group, quarterly since 1989), Survey of Consumer Finances (every three years), consumer credit (G.19, including credit card interest rates), selected interest rates (H.15), bank charge-off and delinquency rates, and the Board's reports to Congress.
     known_breaks:
       - Generation definitions follow the Board's birth-year cutoffs; DFA history begins in 1989.
     access: downloads
@@ -904,6 +904,143 @@ sources:
     notes: Feeds proposed rows into private-deals for human review. Publish flips to true per accepted row under the reported-figures rule once the founder approves the tier.
 
 # Tools for finding data. They are never the source a figure is credited to.
+  - id: usaspending
+    name: USAspending.gov (Treasury, Bureau of the Fiscal Service)
+    tier: A
+    tier_approved: null
+    license: cleared
+    license_checked: 2026-12-14
+    conditions:
+      - Say whether a figure is obligations or outlays; they are different amounts.
+      - Check the site's data limitations note before using an agency's or a program's numbers.
+    credit: USAspending.gov, U.S. Department of the Treasury
+    covers: Federal contracts, grants, loans and direct payments by agency, program, recipient and place; agency budgets and federal accounts.
+    known_breaks:
+      - Award search starts in fiscal year 2008; some agencies report late or incompletely, and several pandemic programs are only partly in the data.
+    access: API (no key) and bulk downloads
+    status: listed
+    publish: true
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: License basis is the federal public-domain rule (17 U.S.C. 105; resources.data.gov/open-licenses, read 2026-12-14). USAspending's own pages read that day state no license; data.gov's catalog entry says none was provided. Tier proposed in the DorkGraphs Project chat, 2026-12-14.
+
+  - id: cfpb-complaints
+    name: CFPB Consumer Complaint Database
+    tier: A
+    tier_approved: null
+    license: cleared-with-conditions
+    license_checked: 2026-12-14
+    conditions:
+      - The database is not a statistical sample. Never present complaint counts as how common a problem is.
+      - Bigger companies draw more complaints. Compare within a company over time, or by product, never raw counts across companies of different size.
+      - Counts by state are shown per resident.
+      - Word them as complaints filed, never as findings of wrongdoing.
+    credit: Consumer Financial Protection Bureau, Consumer Complaint Database
+    covers: Complaints about financial products and services by product, issue, company, state and date, updated most days.
+    known_breaks:
+      - A complaint is published after the company responds or after 15 days, so the newest weeks are incomplete.
+    access: API and full CSV download
+    status: listed
+    publish: true
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: Terms read on consumerfinance.gov/data-research/consumer-complaints, 2026-12-14 (complaint data is free for anyone to use, analyze and build on). Tier proposed in the DorkGraphs Project chat, 2026-12-14.
+
+  - id: ftc-data
+    name: Federal Trade Commission data sets
+    tier: A
+    tier_approved: null
+    license: cleared
+    license_checked: 2026-12-14
+    conditions:
+      - Consumer Sentinel figures are reports people filed, not verified fraud; reporting varies by state and by which organizations contribute each year.
+    credit: Federal Trade Commission
+    covers: Consumer Sentinel Network data books (fraud and identity-theft reports and reported losses by type, age, method and state, yearly since 2010); civil penalty and enforcement actions; merger filings; Do Not Call complaints.
+    known_breaks:
+      - Sentinel categories and contributors change between years; check the definitions file for each year compared.
+    access: downloads (CSV, XLSX and ZIP files)
+    status: listed
+    publish: true
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: The data-sets page (ftc.gov/policy-notices/open-government/data-sets, read 2026-12-14) states no reuse terms; license basis is the federal public-domain rule. Requested by the DorkGraphs daily run of 2026-12-13. Tier proposed 2026-12-14.
+
+  - id: sec-enforcement
+    name: SEC litigation releases
+    tier: A
+    tier_approved: null
+    license: cleared-with-conditions
+    license_checked: 2026-12-14
+    conditions:
+      - Declare a user agent with a contact email and stay under 10 requests per second, as for EDGAR.
+      - A complaint is an allegation. Say "the SEC alleged" unless a judgment or settlement is cited, and say which.
+      - Companies and public officials may be named. A private individual is named only where a final judgment exists and the piece needs the name.
+    credit: U.S. Securities and Exchange Commission, litigation release (with its number)
+    covers: Civil enforcement actions in federal court since 1995, with the date, respondents, release number and linked complaints and judgments.
+    known_breaks:
+      - Administrative proceedings are listed separately and are not in the litigation releases.
+    access: listing pages and an RSS feed
+    status: listed
+    publish: true
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: Listing read on sec.gov/enforcement-litigation/litigation-releases, 2026-12-14. Tier proposed in the DorkGraphs Project chat, 2026-12-14.
+
+  - id: ntto-travel
+    name: National Travel and Tourism Office (International Trade Administration)
+    tier: A
+    tier_approved: null
+    license: cleared
+    license_checked: 2026-12-14
+    conditions: []
+    credit: National Travel and Tourism Office, International Trade Administration
+    covers: U.S. citizen departures by destination region and country, international visitor arrivals, and air passengers between the United States and other countries, monthly.
+    known_breaks:
+      - Departures count air travel on the I-92 program plus estimates for Mexico and Canada; the program's source changed from paper forms to passenger records.
+    access: downloads and interactive monitors
+    status: listed
+    publish: true
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: data.gov's catalog lists the outbound series under the U.S. public-domain label (read 2026-12-14). A machine-readable download route is not yet proven. Tier proposed 2026-12-14.
+
+  - id: congress-gov
+    name: Congress.gov (Library of Congress)
+    tier: A
+    tier_approved: null
+    license: cleared
+    license_checked: 2026-12-14
+    conditions: []
+    credit: Congress.gov, Library of Congress
+    covers: Bills, amendments, actions, sponsors, committee activity and summaries, by Congress.
+    known_breaks: []
+    access: API (needs DATA_GOV_API_KEY)
+    status: listed
+    publish: true
+    pipelines: []
+    used_by: [dorkgraphs, congress-cards]
+    notes: The Library describes the API as a way for the public to retrieve and re-use its data (loc.gov/apis/additional-apis, read 2026-12-14). Congress.gov's own reuse page blocks automated readers and was not read. Tier proposed 2026-12-14.
+
+  - id: oge-disclosures
+    name: Executive branch financial disclosures (Office of Government Ethics)
+    tier: A
+    tier_approved: null
+    license: confirm
+    license_checked: 2026-12-14
+    conditions:
+      - 5 U.S.C. 13107(c) makes it unlawful to obtain or use a report for a commercial purpose, except by news and communications media publishing to the general public. The founder decides whether the lab relies on that exception here, as he did for congressional disclosures on 2026-11-10.
+      - Amounts are value ranges; show ranges, never invented point values.
+      - Never imply wrongdoing from a holding or a trade alone; apply evenly across administrations and parties.
+    credit: U.S. Office of Government Ethics
+    covers: Public financial disclosure reports and periodic transaction reports of the President, Vice President and senior executive branch officials.
+    known_breaks: []
+    access: individual reports, some by request form
+    status: blocked
+    publish: false
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: Restriction read on oge.gov's disclosure search page, 2026-12-14. Whether the President's reports download directly or need the request form was not confirmed. Blocked until the founder confirms the exception.
+
 discovery_tools:
   - id: fred
     name: FRED (Federal Reserve Bank of St. Louis)
