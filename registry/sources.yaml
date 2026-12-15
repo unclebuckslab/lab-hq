@@ -44,13 +44,14 @@ sources:
     license_checked: 2026-11-09
     conditions: []
     credit: U.S. Census Bureau
-    covers: American Community Survey, CPS income and poverty supplement, decennial census, population estimates, state and local government finances, Monthly Retail Trade, Value of Construction Put in Place (data center construction).
+    covers: American Community Survey, CPS income and poverty supplement, decennial census, population estimates, state and local government finances, Monthly Retail Trade, Value of Construction Put in Place (data center construction), Business Formation Statistics, Business Trends and Outlook Survey (BTOS, experimental).
     known_breaks:
       - 2020 ACS 1-year estimates were released only as experimental data; don't treat 2020 as a normal year.
       - CPS income questions were redesigned for 2013 income data; trends across that year need the bridge file or a caveat.
       - The new combined race and ethnicity question (SPD 15) enters ACS collection in 2027; first 1-year estimates on it in Sept 2028.
       - 2020 decennial small-area counts include deliberate privacy noise; avoid very small geographies.
       - Construction spending on data centers is broken out only in the published annual tables, from 2014; the API stops at "Office".
+      - BTOS is an experimental data product. Its AI questions changed between the 2023-24 and 2025-26 supplements (who counts as an AI user; the task question went from yes/no to multi-select), so the two can't be read as a trend.
     access: API (data.census.gov) and published tables
     status: active
     publish: true
@@ -87,9 +88,10 @@ sources:
     conditions:
       - Credit the Board. Board seals and logos need permission; third-party material on the site is excluded.
     credit: Federal Reserve Board
-    covers: Distributional Financial Accounts (wealth by group, quarterly since 1989), Survey of Consumer Finances (every three years).
+    covers: Distributional Financial Accounts (wealth by group, quarterly since 1989), Survey of Consumer Finances (every three years), G.19 consumer credit (balances and card interest rates), H.15 selected interest rates (federal funds), charge-off and delinquency rates at commercial banks, and the annual report to Congress on the profitability of credit card operations.
     known_breaks:
       - Generation definitions follow the Board's birth-year cutoffs; DFA history begins in 1989.
+      - The Board's preformatted Data Download packages retire on 2027-03-31 and the download page on 2027-07-01; ingest routes for G.19, H.15 and charge-off data must move before then.
     access: downloads
     status: listed
     publish: true
@@ -196,6 +198,69 @@ sources:
     pipelines: []
     used_by: [dorkgraphs]
     notes: null
+
+  - id: irs
+    name: Internal Revenue Service (program pages) and the Taxpayer Advocate Service
+    tier: A
+    tier_approved: 2026-12-14
+    license: cleared-with-conditions
+    license_checked: 2026-12-14
+    conditions:
+      - IRS-created content is public domain; credit is requested.
+      - Third-party copyrighted material on IRS pages needs its owner's permission.
+      - Never use Treasury or IRS symbols, seals or insignia; never imply endorsement.
+    credit: Internal Revenue Service (or Taxpayer Advocate Service), with the page cited
+    covers: Program facts published by the IRS (Free File eligibility and partners, Direct File status, filing-season rules and newsroom tax tips) and the Taxpayer Advocate Service's reports and pages. Tax statistics stay under irs-soi.
+    known_breaks:
+      - Program rules change each filing season; every fact is tied to the season or tax year its page names.
+    access: web pages
+    status: listed
+    publish: true
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: Tier set by Garrett in chat, 2026-12-14 (r009 lost its point when these facts had no tier). Terms read at irs.gov/about-irs/use-of-content-from-irsgov; the Taxpayer Advocate site's own terms were not read separately (it is part of the IRS).
+
+  - id: cfpb
+    name: Consumer Financial Protection Bureau
+    tier: A
+    tier_approved: 2026-12-14
+    license: cleared-with-conditions
+    license_checked: 2026-12-14
+    conditions:
+      - CFPB-created information is public domain; citation to the Bureau is requested.
+      - Copyrighted material from outside the Bureau on its site is excluded.
+      - Used for its data and stated findings, never for policy positions; never imply endorsement.
+    credit: Consumer Financial Protection Bureau
+    covers: Consumer finance data and research reports (credit card margins and fees, the consumer complaint database, overdraft and fee studies).
+    known_breaks:
+      - Complaint counts reflect who chose to complain, not how often a problem occurs; never present them as a rate of harm.
+    access: reports and data downloads
+    status: listed
+    publish: true
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: Tier set by Garrett in chat, 2026-12-14. Terms read at consumerfinance.gov/privacy/website-privacy-policy/. The complaint database's own terms were not read separately; check before the first use, since narratives are consumer-written text.
+
+  - id: gao
+    name: U.S. Government Accountability Office
+    tier: A
+    tier_approved: 2026-12-14
+    license: cleared-with-conditions
+    license_checked: 2026-12-14
+    conditions:
+      - GAO products may be copied and distributed without permission; acknowledge GAO as the source.
+      - Third-party copyrighted material and images of people in GAO products may need separate permission.
+      - Used for audit findings and figures, never for recommendations as positions; never imply endorsement.
+    credit: U.S. Government Accountability Office (report number)
+    covers: Audits and evaluations of federal programs, with the figures GAO computes from agency data.
+    known_breaks:
+      - GAO findings describe the program and period audited; later changes to the program need a caveat.
+    access: reports (gao.gov)
+    status: listed
+    publish: true
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: Tier set by Garrett in chat, 2026-12-14. Terms read at gao.gov/copyright.
 
   - id: college-scorecard
     name: College Scorecard (Department of Education)
@@ -710,6 +775,46 @@ sources:
     pipelines: []
     used_by: [dorkgraphs]
     notes: null
+
+  - id: frbny-research
+    name: Federal Reserve Bank of New York research (Liberty Street Economics, Staff Reports)
+    tier: B
+    tier_approved: 2026-12-14
+    license: cleared-with-conditions
+    license_checked: 2026-12-14
+    conditions:
+      - The New York Fed owns its content. Findings and figures are cited with a link to the post or report; charts and long text are not reproduced.
+      - Staff Reports and Working Papers may not be distributed for a business or commercial purpose; cite and link, never host or attach them.
+      - Never state or imply New York Fed endorsement; never attribute our own modifications to it.
+    credit: Federal Reserve Bank of New York, with the post or report title and a link
+    covers: Research by New York Fed economists (household debt and credit, credit card pricing, labor markets).
+    known_breaks: []
+    access: web pages and PDFs
+    status: listed
+    publish: true
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: Tier set by Garrett in chat, 2026-12-14 (research, Tier B; staff views are the authors', not the Federal Reserve's). Terms read at newyorkfed.org/privacy/termsofuse. The NY Fed's Household Debt and Credit data would need its own check.
+
+  - id: nber-working-papers
+    name: NBER working papers (one paper at a time, New research series)
+    tier: B
+    tier_approved: 2026-12-14
+    license: confirm
+    license_checked: 2026-12-14
+    conditions:
+      - New research series only (Constitution §5), labeled "early" and "not yet peer reviewed"; each paper is approved by name before use.
+      - Authors hold copyright. Up to two paragraphs may be quoted with clear attribution; charts are never reproduced.
+      - NBER's site terms limit use to personal, non-commercial use; written confirmation from NBER or the authors is needed before figures appear in DorkGraphs work.
+    credit: Authors, paper title, NBER Working Paper number
+    covers: Economics working papers (for example w35020, US and rich-country work hours; w35607, credit card rates).
+    known_breaks: []
+    access: nber.org
+    status: listed
+    publish: false
+    pipelines: []
+    used_by: [dorkgraphs]
+    notes: Tier set by Garrett in chat, 2026-12-14 (New research only). publish stays false until the license confirmation; facts can still be credited in text without numbers. Terms read at nber.org/policies.html and nber.org/terms-and-conditions.
 
   - id: gss
     name: General Social Survey (NORC at the University of Chicago)
