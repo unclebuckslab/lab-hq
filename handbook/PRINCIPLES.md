@@ -3,7 +3,7 @@
 Published on the lab site. Every project follows all seven.
 
 1. **Show the work.** Every claim has a source. Methods are public.
-2. **Disclose the machine.** Every project page carries a lab notebook: hours, AI spend, what the agents did, what the founder reviewed and approved, and what broke.
+2. **Disclose the machine.** Every project page carries a lab notebook: AI spend, what the agents did, what the founder reviewed and approved, and what broke.
 3. **Name the downsides.** Cover AI's costs (jobs, energy, concentration of power, errors) alongside its wins.
 4. **Same standard for everyone.** Bipartisan impartiality. Documented conduct only. Fact, stated claim and the lab's own read are labelled apart.
 5. **A human approves anything public.**
