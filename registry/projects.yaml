@@ -14,6 +14,8 @@ projects:
     repo: unclebuckslab/ai-money-report
     public_url: null
     summary: Where the AI money goes, who wins, who pays, and what the filings show that the headlines don't.
+    stage_note: Practice issues
+    next_up: issue 001, January 11, 2027
     playbook: playbooks/report.md
     agents: [researcher, editor, ops]
     next_milestone: P1
@@ -37,6 +39,7 @@ projects:
     repo: unclebuck20/denver-dashboard
     public_url: https://unclebuck20.github.io/denver-dashboard/
     summary: Every arm's-length single-family home sale since 2015 across 17 Denver neighborhoods, refreshed weekly from city open data.
+    stage_note: Updated every Monday
     playbook: playbooks/data-product.md
     agents: [ops]
     next_milestone: M2
@@ -54,6 +57,7 @@ projects:
     repo: null
     public_url: null
     summary: A sourced card for every member of Congress covering campaign finance, lobbying, legislation and votes, held to one standard for every party.
+    stage_note: Being defined
     playbook: playbooks/data-product.md
     agents: [researcher, editor]
     next_milestone: M4
@@ -87,7 +91,8 @@ projects:
     priority: 5
     repo: unclebuckslab/dorkgraphs
     public_url: null
-    summary: Weekly reports on the numbers behind living in America now, with the charts cut into posts for Instagram.
+    summary: A daily set of charts on the numbers behind living in America now, also cut into posts for Instagram.
+    stage_note: Publishing
     playbook: null
     agents: []
     next_milestone: P2
@@ -122,6 +127,7 @@ projects:
     repo: unclebuckslab/annual-outings
     public_url: null
     summary: A free app that helps one group of friends pick, commit to and book the trip they take every year.
+    stage_note: Pilot with one group
     playbook: null
     agents: []
     next_milestone: P3
