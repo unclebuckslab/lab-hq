@@ -91,7 +91,7 @@ projects:
     priority: 5
     repo: unclebuckslab/dorkgraphs
     public_url: null
-    summary: Weekly reports on the numbers behind living in America now, with the charts cut into posts for Instagram.
+    summary: A daily set of charts on the numbers behind living in America now, also cut into posts for Instagram.
     stage_note: Publishing
     playbook: null
     agents: []

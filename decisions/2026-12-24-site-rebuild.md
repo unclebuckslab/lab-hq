@@ -22,3 +22,8 @@ Made Dec 24, 2026, in the Lab Site Project, after a study of 13 lab and studio s
 
 - Garrett writes one `question` per project.
 - lab-site: the rebuild. dorkgraphs: the daily post script and runbook v4.1.
+
+## Added later on December 24 (Garrett, in chat)
+
+- **DorkGraphs is a daily post, tracked by date.** Each day has one entry titled `12/24/2026 - DorkGraphs`, shown as a slideshow with each chart beside its explanation. Single reports sit in the day they were published and keep their own pages. This replaces "one full report a week" as the site's structure.
+- **The Denver tool works on the site itself**, at `/denver`, on its project page and on the home page. The lab's Worker serves it from its GitHub Pages build in code, which carries out [2026-11-25-denver-stable-url](2026-11-25-denver-stable-url.md) without a separate Cloudflare route. Merging the lab-site pull request is his approval of that change.
