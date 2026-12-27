@@ -45,6 +45,24 @@ projects:
     next_milestone: M2
     notes: Reframed as a lab project during the site build (README, page header, project page). Repo stays in the founder's account until outside reviewers are done with the current URL; moving it changes the Pages address with no redirect.
 
+  - id: bridge-society
+    name: Bridge Appreciation Society
+    working_name: false
+    endorsement: from Uncle Buck's Laboratory
+    type: product
+    stage: operate
+    status: live
+    show_on_site: true
+    priority: 2
+    repo: null
+    public_url: https://crossings.pages.dev
+    summary: A daily game. Three photos of bridges, one globe, and a pin to drop where you think each one is.
+    stage_note: New bridges every midnight Pacific
+    playbook: null
+    agents: []
+    next_milestone: null
+    notes: Added Dec 27, 2026 when Garrett asked for his bridge game on the site. Its privacy page needs a contact address before it is promoted.
+
   - id: congress-cards
     name: Congress Cards
     working_name: true
@@ -91,8 +109,8 @@ projects:
     priority: 5
     repo: unclebuckslab/dorkgraphs
     public_url: null
-    summary: A daily set of charts on the numbers behind living in America now, also cut into posts for Instagram.
-    stage_note: Publishing
+    summary: The numbers behind living in America now. A new issue of charts every week, also cut into posts for Instagram.
+    stage_note: One issue a week
     playbook: null
     agents: []
     next_milestone: P2
