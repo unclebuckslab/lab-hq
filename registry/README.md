@@ -20,6 +20,9 @@ Run `python registry/validate.py` after any edit. It fails on a missing field, a
 | `repo` | `owner/name`, or `null` |
 | `public_url` | Where the live thing is, or `null` |
 | `summary` | One sentence for the project card; follows the writing rules |
+| `question` | Optional, public. The question the project is trying to answer, in the founder's words |
+| `stage_note` | Optional, public. Where it stands, in a few plain words |
+| `next_up` | Optional, public. What comes next, with a date if there is one |
 | `playbook` | Path to its playbook, or `null` |
 | `agents` | Squad roles that work on it |
 | `next_milestone` | A milestone `id`, or `null` |

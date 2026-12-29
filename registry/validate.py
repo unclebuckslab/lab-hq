@@ -24,6 +24,8 @@ PROJECT_FIELDS = {
     "show_on_site", "priority", "repo", "public_url", "summary", "playbook",
     "agents", "next_milestone", "notes",
 }
+# Public and optional: shown on the site when set.
+PROJECT_OPTIONAL = {"question", "stage_note", "next_up"}
 TYPES = {"recurring-report", "dashboard", "reference-database", "visual", "brand", "product", "writing"}
 STAGES = {"idea", "explore", "define", "build", "review", "launch", "operate", "improve", "archived"}
 STATUSES = {"in-the-lab", "live", "paused", "archived", "parked"}
@@ -94,7 +96,7 @@ def check_projects(problems, milestone_ids):
     for p in projects:
         where = f"project {p.get('id')}"
         missing = PROJECT_FIELDS - p.keys()
-        extra = p.keys() - PROJECT_FIELDS
+        extra = p.keys() - PROJECT_FIELDS - PROJECT_OPTIONAL
         if missing:
             problems.append(f"{where}: missing {sorted(missing)}")
         if extra:

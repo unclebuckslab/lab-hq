@@ -2,11 +2,11 @@
 
 Published on the lab site. Every project follows all seven.
 
-1. **Show the work.** Every claim has a source. Methods are public.
-2. **Disclose the machine.** Every project page carries a lab notebook: hours, AI spend, what the agents did, what the founder reviewed and approved, and what broke.
+1. **Show the work.** Every claim has a source.
+2. **Disclose the machine.** The site says where AI did the work and what a person checked. How to build each thing isn't always public.
 3. **Name the downsides.** Cover AI's costs (jobs, energy, concentration of power, errors) alongside its wins.
 4. **Same standard for everyone.** Bipartisan impartiality. Documented conduct only. Fact, stated claim and the lab's own read are labelled apart.
-5. **A human approves anything public.**
+5. **A human approves anything public.** Scheduled updates to work that's already approved go out after automated checks.
 6. **Credit people.** Artists, photographers, data sources, other writers. Pay for creative work where possible.
 7. **Light footprint.** Scheduled jobs over always-on compute, and the smallest model that does the job well. Report what the lab spends on AI.
 
